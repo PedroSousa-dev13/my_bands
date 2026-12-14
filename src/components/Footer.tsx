@@ -1,21 +1,11 @@
 import { Link } from 'react-router'
 
-import { FOOTER, STUDIO } from '../data'
-import { Wordmark } from './Header'
+import { FOOTER } from '../data'
 
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-line">
-      <div className="mx-auto grid max-w-[90rem] gap-10 px-4 py-12 md:grid-cols-[1.3fr_repeat(2,0.6fr)] md:px-6">
-        <div className="flex flex-col gap-3">
-          <Link to="/" className="inline-flex min-h-10 w-fit items-center" aria-label={`${STUDIO.name}, home`}>
-            <Wordmark className="text-[1.6rem]" />
-          </Link>
-          <p className="max-w-xs text-[0.84rem] leading-relaxed text-muted">{FOOTER.blurb}</p>
-          <a href={`mailto:${STUDIO.email}`} className="link inline-flex min-h-10 w-fit items-center text-[0.86rem]">
-            {STUDIO.email}
-          </a>
-        </div>
+      <div className="mx-auto grid max-w-[90rem] gap-10 px-4 py-12 md:grid-cols-2 md:px-6">
         {FOOTER.columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>
             <h2 className="text-label text-faint">{c.title}</h2>

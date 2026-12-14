@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useRef, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 
 import type { Album } from '../data'
@@ -80,6 +80,31 @@ export function DiscStage({ albums, active, onChange }: Props) {
   }
   const go = (d: number) => spinTo((active + d + n) % n)
 
+  // While the reel is on the page, the arrow keys belong to it: ←/→ spin,
+  // Home/End jump. No hover, no focus and no click required — and the page
+  // itself never scrolls on arrows.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        go(1)
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        go(-1)
+      } else if (e.key === 'Home') {
+        e.preventDefault()
+        spinTo(0)
+      } else if (e.key === 'End') {
+        e.preventDefault()
+        spinTo(n - 1)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [go, spinTo, n])
+
   const onDown = (e: PointerEvent) => {
     drag.current = { x: e.clientX, moved: false }
   }
@@ -94,27 +119,7 @@ export function DiscStage({ albums, active, onChange }: Props) {
   }
 
   return (
-    <section
-      aria-roledescription="carousel"
-      aria-label="Featured records"
-      className="relative lg:h-svh lg:min-h-[640px] lg:max-h-[1100px]"
-      onKeyDown={(e) => {
-        if ((e.target as HTMLElement).closest('input, select, textarea')) return
-        if (e.key === 'ArrowRight') {
-          e.preventDefault()
-          go(1)
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault()
-          go(-1)
-        } else if (e.key === 'Home') {
-          e.preventDefault()
-          spinTo(0)
-        } else if (e.key === 'End') {
-          e.preventDefault()
-          spinTo(n - 1)
-        }
-      }}
-    >
+    <section aria-roledescription="carousel" aria-label="Featured records" className="relative lg:h-svh lg:min-h-[640px] lg:max-h-[1100px]">
       <p className="sr-only" aria-live="polite">
         Record {active + 1} of {n}: {album.title} by {album.artist}
       </p>
@@ -139,12 +144,11 @@ export function DiscStage({ albums, active, onChange }: Props) {
         </AnimatePresence>
       </div>
 
-      {/* The reel: a focusable group, so the arrow keys work as soon as it has focus. */}
+      {/* The reel */}
       <div
         role="group"
         aria-label="Record reel, use the arrow keys to spin"
-        tabIndex={0}
-        className="stage relative h-[118vw] touch-pan-y overflow-hidden select-none focus-visible:shadow-(--shadow-focus) sm:h-[80vw] lg:absolute lg:inset-0 lg:h-auto"
+        className="stage relative h-[118vw] touch-pan-y overflow-hidden select-none sm:h-[80vw] lg:absolute lg:inset-0 lg:h-auto"
         onPointerDown={onDown}
         onPointerUp={onUp}
         onPointerLeave={() => pause()}

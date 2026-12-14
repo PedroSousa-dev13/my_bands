@@ -29,8 +29,6 @@ export type ImageKey = keyof typeof IMAGES
 export const STUDIO = {
   name: 'Metal Beasts',
   wordmark: 'Metal Beasts',
-  tagline: 'A personal wall of records — the metal that raised me, kept honest and added to as it goes.',
-  email: 'hello@example.com',
 }
 
 export const NAV = [
@@ -338,7 +336,6 @@ export const HOME = {
 }
 
 export const FOOTER = {
-  blurb: STUDIO.tagline,
   columns: [
     { title: 'Records', links: [{ label: 'All records', to: '/albums' }, { label: 'Album index', to: '/albums?view=list' }, { label: 'Always spinning', to: '/#spinning' }] },
     { title: 'Site', links: [{ label: 'Metal Beasts, home', to: '/' }, { label: 'Style guide', to: '/styleguide' }] },
