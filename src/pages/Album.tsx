@@ -50,9 +50,11 @@ function AlbumDetail({ album }: { album: AlbumT }) {
         </div>
       </div>
 
-      <figure className="mx-auto mt-14 max-w-[90rem] px-4 md:px-6">
-        <img src={IMAGES[album.fold]} alt={`Sleeve photo, ${album.title} by ${album.artist}`} className="aspect-[2.2/1] w-full rounded-md object-cover" loading="lazy" />
-      </figure>
+      {album.fold && (
+        <figure className="mx-auto mt-14 max-w-[90rem] px-4 md:px-6">
+          <img src={IMAGES[album.fold]} alt={`Sleeve photo, ${album.title} by ${album.artist}`} className="aspect-[2.2/1] w-full rounded-md object-cover" loading="lazy" />
+        </figure>
+      )}
 
       <div className="mx-auto mt-14 grid max-w-[90rem] gap-12 px-4 md:grid-cols-[minmax(0,26rem)_1fr] md:px-6">
         <div className="flex flex-col gap-4 text-[0.95rem] leading-relaxed text-ink-2">
