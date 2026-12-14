@@ -96,6 +96,12 @@ export function DiscStage({ albums, active, onChange }: Props) {
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault()
           go(-1)
+        } else if (e.key === 'Home') {
+          e.preventDefault()
+          onChange(0)
+        } else if (e.key === 'End') {
+          e.preventDefault()
+          onChange(n - 1)
         }
       }}
     >
@@ -123,9 +129,12 @@ export function DiscStage({ albums, active, onChange }: Props) {
         </AnimatePresence>
       </div>
 
-      {/* The reel */}
+      {/* The reel: a focusable group, so the arrow keys work as soon as it has focus. */}
       <div
-        className="stage relative h-[118vw] sm:h-[80vw] touch-pan-y overflow-hidden select-none lg:absolute lg:inset-0 lg:h-auto"
+        role="group"
+        aria-label="Record reel, use the arrow keys to spin"
+        tabIndex={0}
+        className="stage relative h-[118vw] touch-pan-y overflow-hidden select-none focus-visible:shadow-(--shadow-focus) sm:h-[80vw] lg:absolute lg:inset-0 lg:h-auto"
         onPointerDown={onDown}
         onPointerUp={onUp}
       >
@@ -163,7 +172,7 @@ export function DiscStage({ albums, active, onChange }: Props) {
       </div>
 
       {/* Reel controls */}
-      <div className="relative z-20 flex items-center justify-center gap-1 px-4 pt-4 pb-6 lg:absolute lg:right-3 lg:bottom-3 lg:p-0">
+      <div className="relative z-20 flex items-center justify-center gap-3 px-4 pt-4 pb-6 lg:absolute lg:right-3 lg:bottom-3 lg:p-0">
         <IconButton label="Previous record" onClick={() => go(-1)}>
           <ArrowLeft className="size-4" aria-hidden />
         </IconButton>
@@ -173,6 +182,9 @@ export function DiscStage({ albums, active, onChange }: Props) {
         <IconButton label="Next record" onClick={() => go(1)}>
           <ArrowRight className="size-4" aria-hidden />
         </IconButton>
+        <p className="hidden text-credit text-faint lg:block">
+          <kbd className="font-sans">&#8592;</kbd> <kbd className="font-sans">&#8594;</kbd> spin the reel
+        </p>
       </div>
     </section>
   )
