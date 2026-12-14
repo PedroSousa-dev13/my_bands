@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router'
 
 import type { Album } from '../data'
 import { cx } from '../lib/cx'
+import { pause, play, stop, useListen } from '../lib/listen'
 import { useMedia } from '../lib/useMedia'
 import { IconButton } from './Button'
 import { CreditsTable, Take } from './Credits'
@@ -68,7 +69,16 @@ export function DiscStage({ albums, active, onChange }: Props) {
   const album = albums[active]
   const navigate = useNavigate()
   const drag = useRef<{ x: number; moved: boolean } | null>(null)
-  const go = (d: number) => onChange((active + d + n) % n)
+  const listen = useListen()
+  const playing = listen.videoId ? albums.find((a) => a.listen?.videoId === listen.videoId) : undefined
+
+  /** Spin to record i (by key, control or click) and start its Listen clip. */
+  const spinTo = (i: number) => {
+    onChange(i)
+    const clip = albums[i]?.listen
+    if (clip) void play(clip.videoId)
+  }
+  const go = (d: number) => spinTo((active + d + n) % n)
 
   const onDown = (e: PointerEvent) => {
     drag.current = { x: e.clientX, moved: false }
@@ -98,10 +108,10 @@ export function DiscStage({ albums, active, onChange }: Props) {
           go(-1)
         } else if (e.key === 'Home') {
           e.preventDefault()
-          onChange(0)
+          spinTo(0)
         } else if (e.key === 'End') {
           e.preventDefault()
-          onChange(n - 1)
+          spinTo(n - 1)
         }
       }}
     >
@@ -137,6 +147,7 @@ export function DiscStage({ albums, active, onChange }: Props) {
         className="stage relative h-[118vw] touch-pan-y overflow-hidden select-none focus-visible:shadow-(--shadow-focus) sm:h-[80vw] lg:absolute lg:inset-0 lg:h-auto"
         onPointerDown={onDown}
         onPointerUp={onUp}
+        onPointerLeave={() => pause()}
       >
         {albums.map((a, k) => {
           const d = Math.max(-3, Math.min(3, offset(k, active, n)))
@@ -148,10 +159,13 @@ export function DiscStage({ albums, active, onChange }: Props) {
               className={cx('stage-slot', d === 0 ? 'cursor-pointer' : Math.abs(d) <= 2 && o ? 'cursor-pointer' : 'pointer-events-none')}
               style={style}
               aria-hidden
+              onPointerEnter={() => {
+                if (a.listen && k !== active) spinTo(k)
+              }}
               onClick={() => {
                 if (drag.current?.moved) return
                 if (d === 0) navigate(`/albums/${a.slug}`)
-                else onChange(k)
+                else spinTo(k)
               }}
             >
               <Disc album={a} spin={d === 0} depth={d === 0 ? 10 : 7} />
@@ -186,6 +200,18 @@ export function DiscStage({ albums, active, onChange }: Props) {
           <kbd className="font-sans">&#8592;</kbd> <kbd className="font-sans">&#8594;</kbd> spin the reel
         </p>
       </div>
+
+      {/* The Listen clip for the record in play, with a stop control. */}
+      {playing && listen.state !== 'idle' && (
+        <p className="relative z-20 flex items-center justify-center gap-2 px-4 pb-6 text-credit text-muted" role="status">
+          <span className={cx('size-1.5 rounded-full', listen.state === 'playing' ? 'bg-ok' : 'bg-paper-3')} aria-hidden />
+          A tocar: {playing.artist} — {playing.title}{' '}
+          <span className="text-faint">({playing.listen!.label})</span>
+          <button type="button" onClick={stop} className="link inline-flex min-h-10 items-center text-ink">
+            Parar
+          </button>
+        </p>
+      )}
     </section>
   )
 }

@@ -2,8 +2,8 @@
 //
 // COLLECTION: the fourteen records the owner picked from his playlist (2026-12-14).
 // The `hook`, `story` and `takes` texts are factual stand-ins — the owner will
-// replace them with his own words. Add real covers as files in public/images/
-// and point the IMAGES entries at them.
+// replace them with his own words. The covers in public/images/ are the real
+// ones the owner supplied (2026-12-14).
 
 /** All photography goes through this map. Swap the files in public/images/ or
  * point an entry at your own covers and sleeve photos. A record needs a cover;
@@ -43,16 +43,6 @@ export const INDEX_MENU = [
   { label: 'Always spinning', to: '/#spinning', hint: 'The home reel' },
 ] as const
 
-/** How the title is printed on the disc label. */
-export type DiscPrint = {
-  /** Ink colour for the printed title and credits ring. */
-  ink: string
-  /** Where the title sits: top arc, or straight across the lower half. */
-  place: 'top' | 'bottom' | 'none'
-  /** Optional dark veil over the art so printed type reads. */
-  veil?: 'top' | 'bottom'
-}
-
 export type Album = {
   slug: string
   title: string
@@ -69,7 +59,10 @@ export type Album = {
   takes: string[]
   cover: ImageKey
   fold?: ImageKey
-  print: DiscPrint
+  /** Optional dark veil over the artwork so the wordmark reads. */
+  veil?: 'top' | 'bottom'
+  /** YouTube clip played on hover and by the "Ouvir" button. videoId a confirmar pelo dono. */
+  listen?: { videoId: string; label: string }
 }
 
 export const ALBUMS: Album[] = [
@@ -88,7 +81,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Where prog death got its passport.', 'Melody and menace in the same song.'],
     cover: 'cover-symbolic',
-    print: { ink: '#e8e6df', place: 'top', veil: 'top' },
+    veil: 'top',
+    listen: { videoId: 'QH4jrLL-sS4', label: 'Full album (official channel)' },
   },
   {
     slug: 'hatebreeder',
@@ -105,7 +99,7 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Classical arpeggios at metal speed.', 'Finnish winter in audio form.'],
     cover: 'cover-hatebreeder',
-    print: { ink: '#ffffff', place: 'bottom' },
+    listen: { videoId: 'T5Q4elQwBv4', label: 'Hatebreeder (official audio)' },
   },
   {
     slug: 'painkiller',
@@ -122,7 +116,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Heavy metal\u2019s most athletic record.', 'The drum intro that reset the bar.'],
     cover: 'cover-painkiller',
-    print: { ink: '#f4f1ea', place: 'top', veil: 'top' },
+    veil: 'top',
+    listen: { videoId: 'nM__lPTWThU', label: 'Painkiller (official audio)' },
   },
   {
     slug: 'violent-revolution',
@@ -139,7 +134,7 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['German thrash, second wind.', 'Proof thrash never left.'],
     cover: 'cover-violent-revolution',
-    print: { ink: '#efefef', place: 'none' },
+    listen: { videoId: '4ntwKzpX9Cg', label: 'Violent Revolution (official audio)' },
   },
   {
     slug: 'ride-the-lightning',
@@ -156,7 +151,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Thrash learns to breathe.', 'The hinge album of the whole genre.'],
     cover: 'cover-ride-the-lightning',
-    print: { ink: '#ffffff', place: 'top', veil: 'top' },
+    veil: 'top',
+    listen: { videoId: 'sxhUs4UTS2Y', label: 'Ride the Lightning, live in Budapest (official)' },
   },
   {
     slug: 'powerslave',
@@ -173,7 +169,7 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['The sound of the 1984 empire.', 'Thirteen minutes, no filler.'],
     cover: 'cover-powerslave',
-    print: { ink: '#ffffff', place: 'top' },
+    listen: { videoId: 'F95kLatFsZg', label: 'Powerslave (official audio)' },
   },
   {
     slug: 'vulgar-display-of-power',
@@ -190,7 +186,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Built for loud rooms.', 'The blueprint of groove metal.'],
     cover: 'cover-vulgar-display-of-power',
-    print: { ink: '#e8edf1', place: 'bottom', veil: 'bottom' },
+    veil: 'bottom',
+    listen: { videoId: '8hu6xDPcNlE', label: 'Full album (official channel)' },
   },
   {
     slug: 'rust-in-peace',
@@ -207,7 +204,7 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Thrash at its most technical.', 'Two guitarists, no wasted bar.'],
     cover: 'cover-rust-in-peace',
-    print: { ink: '#ffffff', place: 'none' },
+    listen: { videoId: 'y3NMhe6mWO8', label: 'Rust in Peace… Polaris (official audio)' },
   },
   {
     slug: 'fear-of-the-dark',
@@ -224,7 +221,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['The quiet-loud template.', 'Their most-played song, for a reason.'],
     cover: 'cover-fear-of-the-dark',
-    print: { ink: '#fff6e6', place: 'top', veil: 'top' },
+    veil: 'top',
+    listen: { videoId: 'L4EDWVbNKnM', label: 'Fear of the Dark, official video (re-upload — verify)' },
   },
   {
     slug: 'keeper-of-the-seven-keys-ii',
@@ -241,7 +239,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Power metal\u2019s rulebook.', 'Melody over everything.'],
     cover: 'cover-keeper-of-the-seven-keys-ii',
-    print: { ink: '#f4e7cf', place: 'top', veil: 'top' },
+    veil: 'top',
+    listen: { videoId: 'FjV8SHjHvHk', label: 'I Want Out (official video)' },
   },
   {
     slug: 'master-of-puppets',
@@ -258,7 +257,7 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Thrash as architecture.', 'The record every later record answers to.'],
     cover: 'cover-master-of-puppets',
-    print: { ink: '#ffffff', place: 'none' },
+    listen: { videoId: 'E0ozmU9cJDg', label: 'Master of Puppets (official audio)' },
   },
   {
     slug: 'krushers-of-the-world',
@@ -275,7 +274,7 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Forty years young.', 'The newest record on the wall.'],
     cover: 'cover-krushers-of-the-world',
-    print: { ink: '#efefef', place: 'top' },
+    listen: { videoId: 'SD6aouqw-Wc', label: 'Full album stream (official channel)' },
   },
   {
     slug: 'the-sound-of-perseverance',
@@ -292,7 +291,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['Death\u2019s closing statement.', 'The last album, and the most complete.'],
     cover: 'cover-the-sound-of-perseverance',
-    print: { ink: '#f4f1ea', place: 'bottom', veil: 'bottom' },
+    veil: 'bottom',
+    listen: { videoId: 'XjB101k2Bog', label: 'Full album reissue (official channel)' },
   },
   {
     slug: '88-xutos',
@@ -309,7 +309,8 @@ export const ALBUMS: Album[] = [
     ],
     takes: ['The Portuguese chapter.', 'Two playlist classics, one wall.'],
     cover: 'cover-88-xutos',
-    print: { ink: '#fff4ec', place: 'bottom', veil: 'bottom' },
+    veil: 'bottom',
+    listen: { videoId: 'ImeAInvGrY4', label: 'Contentores (official audio)' },
   },
 ]
 

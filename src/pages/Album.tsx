@@ -1,11 +1,13 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 
+import { Button } from '../components/Button'
 import { CreditsTable, Take } from '../components/Credits'
 import { Disc } from '../components/Disc'
 import { AlbumCard } from '../components/AlbumCard'
 import { Section } from '../components/Section'
 import { ALBUMS, IMAGES, findAlbum, type Album as AlbumT } from '../data'
+import { play, stop, useListen } from '../lib/listen'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { NotFound } from './NotFound'
 
@@ -18,6 +20,9 @@ export function AlbumPage() {
 
 function AlbumDetail({ album }: { album: AlbumT }) {
   useDocumentTitle(`${album.title} — ${album.artist}`)
+  const listen = useListen()
+  const clip = album.listen
+  const mine = clip && listen.videoId === clip.videoId ? listen.state : 'idle'
   const more = ALBUMS.filter((a) => a.slug !== album.slug && a.genres.some((g) => album.genres.includes(g))).slice(0, 4)
 
   const rows = [
@@ -41,6 +46,34 @@ function AlbumDetail({ album }: { album: AlbumT }) {
           <p className="mt-1 font-display text-[1.3rem] text-muted">{album.artist}</p>
           <p className="mt-5 font-display text-[1.3rem] leading-snug">{album.hook}</p>
           <CreditsTable rows={rows} className="mt-6" />
+
+          {clip && (
+            <div className="mt-8 border-t border-ink pt-4">
+              <h2 className="text-label text-muted">Listen</h2>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <Button
+                  size="sm"
+                  variant={mine === 'playing' ? 'primary' : 'secondary'}
+                  loading={mine === 'loading'}
+                  onClick={() => {
+                    if (mine === 'playing' || mine === 'loading' || mine === 'paused') stop()
+                    else void play(clip.videoId)
+                  }}
+                >
+                  {mine === 'playing' || mine === 'paused' ? 'Parar' : 'Ouvir'}
+                </Button>
+                <span className="text-[0.78rem] text-faint">{clip.label}</span>
+              </div>
+              {mine === 'failed' && (
+                <p className="mt-2 text-[0.8rem] text-muted">
+                  O player não carregou.{' '}
+                  <a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noreferrer" className="link">
+                    Abrir no YouTube
+                  </a>
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="relative flex min-h-[22rem] items-center justify-center [perspective:1800px] md:min-h-[38rem]">
