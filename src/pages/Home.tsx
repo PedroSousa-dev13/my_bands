@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { AlbumCard } from '../components/AlbumCard'
 import { DiscStage } from '../components/DiscStage'
 import { Section } from '../components/Section'
+import { WallTimeline } from '../components/WallTimeline'
 import { ALBUMS, FEATURED, HOME, findAlbum, type Album } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -14,7 +15,6 @@ export function Home() {
   if (featured.length === 0) return null
   const current = featured[active]
   const collection = ALBUMS.filter((a) => a.slug !== current.slug).slice(0, 4)
-  const picks = HOME.picks.map(findAlbum).filter((a): a is Album => Boolean(a))
   return (
     <>
       <DiscStage albums={featured} active={active} onChange={setActive} />
@@ -27,13 +27,7 @@ export function Home() {
         </div>
       </Section>
 
-      <Section id="spinning" title={HOME.spinningTitle} className="mt-20">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
-          {picks.map((a) => (
-            <AlbumCard key={a.slug} album={a} />
-          ))}
-        </div>
-      </Section>
+      <WallTimeline />
     </>
   )
 }

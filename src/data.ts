@@ -38,7 +38,7 @@ export const NAV = [
 export const INDEX_MENU = [
   { label: 'All records', to: '/albums', hint: 'The full collection' },
   { label: 'Album index', to: '/albums?view=list', hint: 'Artist, year and label' },
-  { label: 'Always spinning', to: '/#spinning', hint: 'The home reel' },
+  { label: 'The wall, in order', to: '/#timeline', hint: 'The collection by year' },
 ] as const
 
 export type Album = {
@@ -53,7 +53,7 @@ export type Album = {
   hook: string
   /** Personal notes, longer, on the page. */
   story: string[]
-  /** Two short takes shown under the carousel. */
+  /** Two short takes, quoted on the record's own page. */
   takes: string[]
   cover: ImageKey
   fold?: ImageKey
@@ -321,7 +321,7 @@ export const FEATURED = ['master-of-puppets', 'symbolic', 'rust-in-peace', 'pain
 export const GENRES = [...new Set(ALBUMS.flatMap((a) => a.genres))].sort()
 
 /** Every decade in the collection, for the decade filter. */
-export const DECADES = [...new Set(ALBUMS.map((a) => `${Math.floor(a.year / 10) * 10}s`))].sort()
+export const DECADE_FILTERS = [...new Set(ALBUMS.map((a) => `${Math.floor(a.year / 10) * 10}s`))].sort()
 
 /** Every artist in the collection, for the artist filter. */
 export const ARTISTS = [...new Set(ALBUMS.map((a) => a.artist))].sort()
@@ -331,13 +331,11 @@ export const ARTISTS = [...new Set(ALBUMS.map((a) => a.artist))].sort()
 export const HOME = {
   collectionTitle: 'From the collection',
   collectionLink: 'All records',
-  spinningTitle: 'Always spinning',
-  picks: ['symbolic', 'painkiller', 'rust-in-peace', '88-xutos'],
 }
 
 export const FOOTER = {
   columns: [
-    { title: 'Records', links: [{ label: 'All records', to: '/albums' }, { label: 'Album index', to: '/albums?view=list' }, { label: 'Always spinning', to: '/#spinning' }] },
+    { title: 'Records', links: [{ label: 'All records', to: '/albums' }, { label: 'Album index', to: '/albums?view=list' }, { label: 'The wall, in order', to: '/#timeline' }] },
     { title: 'Site', links: [{ label: 'Metal Beasts, home', to: '/' }, { label: 'Style guide', to: '/styleguide' }] },
   ],
   legal: 'Metal Beasts is a personal page. The notes are the owner\u2019s; the records are theirs too.',

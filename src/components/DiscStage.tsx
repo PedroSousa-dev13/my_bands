@@ -1,14 +1,12 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 
 import type { Album } from '../data'
 import { cx } from '../lib/cx'
-import { pause, play, stop, useListen } from '../lib/listen'
+import { pause, play } from '../lib/listen'
 import { useMedia } from '../lib/useMedia'
-import { IconButton } from './Button'
-import { CreditsTable, Take } from './Credits'
+import { CreditsTable } from './Credits'
 import { Disc } from './Disc'
 
 /** [x %, y %, size % of stage width, rotateZ, rotateX, rotateY, opacity] per offset from the centre disc. */
@@ -58,8 +56,9 @@ type Props = { albums: Album[]; active: number; onChange: (i: number) => void }
 
 /**
  * The home hero: records as discs drifting along a diagonal. The centre
- * record's title, credits and personal takes sit around it. Arrow keys,
- * swipes, the corner controls or a click on a neighbouring disc move the reel.
+ * record's title and credits sit top left. Records swap by keyboard (←/→,
+ * Home/End) or by holding and pulling the reel left or right. A click opens
+ * the centre record's page. Personal notes live on each record's own page.
  */
 export function DiscStage({ albums, active, onChange }: Props) {
   const narrow = useMedia('(max-width: 1023px)')
@@ -69,10 +68,8 @@ export function DiscStage({ albums, active, onChange }: Props) {
   const album = albums[active]
   const navigate = useNavigate()
   const drag = useRef<{ x: number; moved: boolean } | null>(null)
-  const listen = useListen()
-  const playing = listen.videoId ? albums.find((a) => a.listen?.videoId === listen.videoId) : undefined
 
-  /** Spin to record i (by key, control or click) and start its Listen clip. */
+  /** Spin to record i (by key or touch swipe) and start its Listen clip. */
   const spinTo = (i: number) => {
     onChange(i)
     const clip = albums[i]?.listen
@@ -105,6 +102,8 @@ export function DiscStage({ albums, active, onChange }: Props) {
     return () => document.removeEventListener('keydown', onKey)
   }, [go, spinTo, n])
 
+  // Hold and pull: a drag of more than 40px spins the reel (mouse, touch or
+  // pen). A click that never became a drag still opens the centre record.
   const onDown = (e: PointerEvent) => {
     drag.current = { x: e.clientX, moved: false }
   }
@@ -160,16 +159,12 @@ export function DiscStage({ albums, active, onChange }: Props) {
           return (
             <div
               key={a.slug}
-              className={cx('stage-slot', d === 0 ? 'cursor-pointer' : Math.abs(d) <= 2 && o ? 'cursor-pointer' : 'pointer-events-none')}
+              className={cx('stage-slot', d === 0 ? 'cursor-pointer' : 'pointer-events-none')}
               style={style}
               aria-hidden
-              onPointerEnter={() => {
-                if (a.listen && k !== active) spinTo(k)
-              }}
               onClick={() => {
                 if (drag.current?.moved) return
                 if (d === 0) navigate(`/albums/${a.slug}`)
-                else spinTo(k)
               }}
             >
               <Disc album={a} spin={d === 0} depth={d === 0 ? 10 : 7} />
@@ -178,44 +173,15 @@ export function DiscStage({ albums, active, onChange }: Props) {
         })}
       </div>
 
-      {/* Personal takes beneath the centre disc */}
-      <div className="relative z-20 mx-auto max-w-md px-4 pt-2 pb-2 lg:absolute lg:top-[86%] lg:left-[50%] lg:w-[34rem] lg:max-w-none lg:-translate-x-[54%] lg:p-0">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={album.slug} className="grid grid-cols-2 gap-4 lg:gap-12" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-            {album.takes.slice(0, 2).map((t) => (
-              <Take key={t} text={t} />
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* Reel controls */}
-      <div className="relative z-20 flex items-center justify-center gap-3 px-4 pt-4 pb-6 lg:absolute lg:right-3 lg:bottom-3 lg:p-0">
-        <IconButton label="Previous record" onClick={() => go(-1)}>
-          <ArrowLeft className="size-4" aria-hidden />
-        </IconButton>
+      {/* Counter and the keyboard hint: the only way to spin the reel. */}
+      <div className="relative z-20 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 pt-4 pb-6 lg:absolute lg:right-3 lg:bottom-3 lg:p-0">
         <span className="min-w-12 text-center text-credit tabular-nums text-muted">
           {String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
         </span>
-        <IconButton label="Next record" onClick={() => go(1)}>
-          <ArrowRight className="size-4" aria-hidden />
-        </IconButton>
-        <p className="hidden text-credit text-faint lg:block">
+        <p className="text-credit text-faint">
           <kbd className="font-sans">&#8592;</kbd> <kbd className="font-sans">&#8594;</kbd> spin the reel
         </p>
       </div>
-
-      {/* The Listen clip for the record in play, with a stop control. */}
-      {playing && listen.state !== 'idle' && (
-        <p className="relative z-20 flex items-center justify-center gap-2 px-4 pb-6 text-credit text-muted" role="status">
-          <span className={cx('size-1.5 rounded-full', listen.state === 'playing' ? 'bg-ok' : 'bg-paper-3')} aria-hidden />
-          A tocar: {playing.artist} — {playing.title}{' '}
-          <span className="text-faint">({playing.listen!.label})</span>
-          <button type="button" onClick={stop} className="link inline-flex min-h-10 items-center text-ink">
-            Parar
-          </button>
-        </p>
-      )}
     </section>
   )
 }

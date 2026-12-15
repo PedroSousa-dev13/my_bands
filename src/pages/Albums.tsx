@@ -8,7 +8,7 @@ import { Chip } from '../components/Chip'
 import { Disc } from '../components/Disc'
 import { EmptyState } from '../components/EmptyState'
 import { PageHead } from '../components/Section'
-import { ALBUMS, ARTISTS, DECADES, GENRES, type Album } from '../data'
+import { ALBUMS, ARTISTS, DECADE_FILTERS, GENRES, type Album } from '../data'
 import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -101,7 +101,7 @@ export function Albums() {
                 <span className="sr-only">Decade</span>
                 <select className={selectCls} value={params.get('decade') ?? ''} onChange={(e) => set('decade', e.target.value || null)}>
                   <option value="">Any decade</option>
-                  {DECADES.map((d) => (
+                  {DECADE_FILTERS.map((d) => (
                     <option key={d} value={d}>
                       {d}
                     </option>
