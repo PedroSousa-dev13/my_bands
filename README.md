@@ -1,34 +1,37 @@
 # Metal Beasts
 
-A personal wall of records. The site is **expository only** — no shop, no cart, no accounts, no API: albums are presented as spinning discs with their credits, a sleeve photo and short notes about why each one matters. It is a plain static site, hosted on GitHub Pages.
+Como adoro música, decidi fazer este website para demonstrar e salientar os meus gostos musicais. Não é uma loja, nem uma base de dados — é a minha parede. Os discos estão lá todos, na ordem em que entraram na minha vida, e cada um tem uma razão para ocupar o espaço que ocupa.
 
-The home page opens on a reel of records drifting along a diagonal; the centre disc spins slowly, with its title, credits and two personal takes around it. Arrow keys, a swipe, the corner controls or a click on a neighbouring disc move the reel; a click on the centre disc opens the record. Below the reel: the rest of the collection and the records that are always spinning.
+A ideia começou com uma pergunta simples: se alguém entrasse na minha casa, quais são os discos que lhe havia de mostrar primeiro? A resposta eram catorze. Esses catorze são este site.
 
-## Run it
+## A parede
 
-```sh
-bun install
-bun run dev        # http://localhost:5367 (Vite)
-bun run build      # dist/ (the script copies index.html to 404.html for deep links)
-bun run typecheck
-```
+A home é um carrossel de discos que rodam devagar, com as capas reais — nada de desenhos por cima, a arte é a do disco. Ao lado, o nome do álbum que está na frente, o artista, o ano e a editora, como se fosse a ficha de arquivo de um museu. Podes avançar disco a disco com as setas, ou saltar para o fim da coleção.
 
-## Edit it
+![A parede de discos](docs/screenshots/home.png)
 
-- **`src/data.ts` holds every string, album and note.** Start there.
-  - `STUDIO`, `NAV`, `INDEX_MENU`: name, contact, nav and Index menu.
-  - `ALBUMS`: title, artist, year, label, country, genres, `hook` (one line), `story` (longer notes), `takes` (two short ones), cover/sleeve art and how the title prints on the disc (`print`). `FEATURED` orders the home-page reel.
-  - `GENRES`, `DECADES`, `ARTISTS` are derived from `ALBUMS` — the filter chips and selects follow the collection automatically.
-  - `HOME`, `FOOTER`: the rest of the copy.
-  - The eight records shipped here are **real albums with real metadata used as placeholders**; the `hook`/`story`/`takes` texts are stand-ins. Replace the list with your own collection when ready.
-- **Photos all go through one constant, `IMAGES`, in `src/data.ts`.** The files in `public/images/` are generated placeholders. Swap the files, or point entries at your own covers and sleeve shots. Discs are drawn in CSS from the cover, so new art updates them all.
-- **Tokens** (colours, type, radii, shadows, motion) are under `@theme` in `src/styles.css`, with the disc and reel geometry below them. The reel's slot positions per breakpoint are at the top of `src/components/DiscStage.tsx`.
-- **Components** are in `src/components/`, **pages** in `src/pages/`, routes in `src/App.tsx` (react-router).
+## Cada disco tem a sua história
 
-## Deploy (GitHub Pages)
+Cada álbum tem a sua própria página: o disco em grande, os dados todos (artista, ano, editora, país, género) e, mais importante, o porquê de estar na parede. Umas linhas curtas sobre o que o disco significa e duas frases soltas que lhe ficaram coladas — a crítica que o definiu, a frase que volta sempre que o toco.
 
-`bun run build` produces a plain `dist/` folder: `dist/index.html` plus `dist/404.html` (an identical copy, so deep links like `/albums/paranoid` load the app instead of a GitHub 404). Assets use relative paths, so the site works from a project sub-path (`https://<user>.github.io/my_bands/`) or a custom domain without changes.
+Há também um botão para ouvir: cada disco tem um excerto oficial, para quem não o conhece poder julgar por si mesmo.
 
-Point Pages at the `dist/` folder (or a GitHub Actions build of `bun run build`) and publish.
+![A página de um disco](docs/screenshots/album.png)
 
-Everything on the site belongs to its owner; the placeholder records are named in `src/data.ts`.
+## A linha do tempo
+
+No fundo da home, a coleção inteira por ordem cronológica — de 1984 a 2025, numa linha dividida por décadas. Os anos com dois discos mostram os dois; os anos sem nenhum mostram o silêncio, que também diz muito sobre estes quarenta e um anos de música. No telemóvel, a mesma linha transforma-se numa lista simples de ler.
+
+![A linha do tempo](docs/screenshots/timeline.png)
+
+![A linha do tempo no telemóvel](docs/screenshots/phone.png)
+
+## E os números
+
+Por baixo da linha do tempo, cinco números que resumem a parede sem eu ter de dizer nada: catorze discos, quarenta e um anos, cinco países, doze editoras, sete géneros. É o retrato estatístico de uma educação musical.
+
+## Ver ao vivo
+
+O site está publicado em: https://pedrosousa-dev13.github.io/my_bands/
+
+O código fonte, incluindo as capas e as notas, está neste repositório. Se um dia os catorze discos deixarem de ser os certos, a parede muda — o site é só a moldura.
