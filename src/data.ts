@@ -8,21 +8,24 @@
 /** All photography goes through this map. Swap the files in public/images/ or
  * point an entry at your own covers and sleeve photos. A record needs a cover;
  * the sleeve photo (`fold`) is optional. */
+/** Public files are served under the site's base (on GitHub Pages, /my_bands/). */
+const img = (file: string) => `${import.meta.env.BASE_URL}${file}`
+
 export const IMAGES = {
-  'cover-master-of-puppets': '/images/cover-master-of-puppets.webp',
-  'cover-painkiller': '/images/cover-painkiller.webp',
-  'cover-symbolic': '/images/cover-symbolic.webp',
-  'cover-hatebreeder': '/images/cover-hatebreeder.webp',
-  'cover-violent-revolution': '/images/cover-violent-revolution.webp',
-  'cover-ride-the-lightning': '/images/cover-ride-the-lightning.webp',
-  'cover-powerslave': '/images/cover-powerslave.webp',
-  'cover-vulgar-display-of-power': '/images/cover-vulgar-display-of-power.webp',
-  'cover-rust-in-peace': '/images/cover-rust-in-peace.webp',
-  'cover-fear-of-the-dark': '/images/cover-fear-of-the-dark.webp',
-  'cover-keeper-of-the-seven-keys-ii': '/images/cover-keeper-of-the-seven-keys-ii.webp',
-  'cover-krushers-of-the-world': '/images/cover-krushers-of-the-world.webp',
-  'cover-the-sound-of-perseverance': '/images/cover-the-sound-of-perseverance.webp',
-  'cover-88-xutos': '/images/cover-88-xutos.webp',
+  'cover-master-of-puppets': img('images/cover-master-of-puppets.webp'),
+  'cover-painkiller': img('images/cover-painkiller.webp'),
+  'cover-symbolic': img('images/cover-symbolic.webp'),
+  'cover-hatebreeder': img('images/cover-hatebreeder.webp'),
+  'cover-violent-revolution': img('images/cover-violent-revolution.webp'),
+  'cover-ride-the-lightning': img('images/cover-ride-the-lightning.webp'),
+  'cover-powerslave': img('images/cover-powerslave.webp'),
+  'cover-vulgar-display-of-power': img('images/cover-vulgar-display-of-power.webp'),
+  'cover-rust-in-peace': img('images/cover-rust-in-peace.webp'),
+  'cover-fear-of-the-dark': img('images/cover-fear-of-the-dark.webp'),
+  'cover-keeper-of-the-seven-keys-ii': img('images/cover-keeper-of-the-seven-keys-ii.webp'),
+  'cover-krushers-of-the-world': img('images/cover-krushers-of-the-world.webp'),
+  'cover-the-sound-of-perseverance': img('images/cover-the-sound-of-perseverance.webp'),
+  'cover-88-xutos': img('images/cover-88-xutos.webp'),
 } as const
 export type ImageKey = keyof typeof IMAGES
 
