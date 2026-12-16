@@ -32,6 +32,6 @@ Por baixo da linha do tempo, cinco números que resumem a parede sem eu ter de d
 
 ## Ver ao vivo
 
-O site está publicado em: https://pedrosousa-dev13.github.io/my_bands/
+O site está publicado em: https://pedrosousa-dev13.gitlab.io/pessoal/my-bands/
 
 O código fonte, incluindo as capas e as notas, está neste repositório. Se um dia os catorze discos deixarem de ser os certos, a parede muda — o site é só a moldura.
