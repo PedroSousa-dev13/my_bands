@@ -1,0 +1,19 @@
+image: oven/bun:1
+
+stages:
+  - pages
+
+pages:
+  stage: pages
+  script:
+    - sed -i 's#/my_bands/#/pessoal/my-bands/#g' index.html vite.config.ts src/data.ts README.md
+    - bun install --frozen-lockfile
+    - bun run vite build
+    - bun scripts/spa-404.mjs
+    - mkdir -p public
+    - cp -R dist/. public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
