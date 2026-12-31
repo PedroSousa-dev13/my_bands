@@ -1,5 +1,6 @@
 import { ChevronRight, Pause, Play, Square } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router'
 
 import { ALBUMS, IMAGES } from '../data'
 import { cx } from '../lib/cx'
@@ -24,7 +25,7 @@ export function NowPlaying() {
   return (
     <div className="fixed bottom-4 left-4 z-40 flex items-center gap-2">
       <IconButton
-        label={open ? 'Fechar o mini player' : 'Abrir o mini player'}
+        label={open ? 'Close mini player' : 'Open mini player'}
         aria-expanded={open}
         aria-controls="now-playing"
         onClick={() => setOpen((o) => !o)}
@@ -34,19 +35,31 @@ export function NowPlaying() {
       </IconButton>
 
       {open && (
-        <div id="now-playing" className="flex w-[22rem] max-w-[calc(100vw-2rem)] items-center gap-3 rounded-md border border-line bg-paper px-3 py-2 shadow-float">
+        <div
+          id="now-playing"
+          className="flex w-[22rem] max-w-[calc(100vw-5.5rem)] items-center gap-3 rounded-md border border-line bg-paper px-3 py-2 shadow-float"
+        >
           <img src={IMAGES[track.cover]} alt="" className="size-10 shrink-0 rounded-sm object-cover" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[0.84rem] font-medium text-ink">{track.title}</p>
+            <Link to={`/albums/${track.slug}`} className="block truncate text-[0.84rem] font-medium text-ink hover:underline hover:underline-offset-2">
+              {track.title}
+            </Link>
             <p className="truncate text-credit text-muted">{track.artist}</p>
-            <div className="mt-1.5 h-0.5 w-full rounded-full bg-paper-3">
+            <div
+              role="progressbar"
+              aria-label="Playback progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(pct)}
+              className="mt-1.5 h-0.5 w-full rounded-full bg-paper-3"
+            >
               <div className="h-full rounded-full bg-ink transition-[width] duration-500 ease-linear" style={{ width: `${pct}%` }} />
             </div>
           </div>
-          <IconButton label={playing ? 'Pausar' : 'Retomar'} onClick={() => (playing ? pause() : resume())} className="shrink-0">
+          <IconButton label={playing ? 'Pause' : 'Resume'} onClick={() => (playing ? pause() : resume())} className="shrink-0">
             {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
           </IconButton>
-          <IconButton label="Parar" onClick={stop} className="shrink-0">
+          <IconButton label="Stop" onClick={stop} className="shrink-0">
             <Square aria-hidden className="size-4" />
           </IconButton>
         </div>

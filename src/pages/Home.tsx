@@ -8,13 +8,13 @@ import { ALBUMS, FEATURED, HOME, findAlbum, type Album } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 const featured = FEATURED.map(findAlbum).filter((a): a is Album => Boolean(a))
+/** A fixed teaser from the collection, so the grid never changes while the reel spins. */
+const collection = ALBUMS.slice(0, 4)
 
 export function Home() {
   useDocumentTitle()
   const [active, setActive] = useState(0)
-  if (featured.length === 0) return null
-  const current = featured[active]
-  const collection = ALBUMS.filter((a) => a.slug !== current.slug).slice(0, 4)
+  if (featured.length === 0 || !featured[active]) return null
   return (
     <>
       <DiscStage albums={featured} active={active} onChange={setActive} />

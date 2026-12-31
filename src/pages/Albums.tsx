@@ -1,5 +1,5 @@
 import { LayoutGrid, List, Search, X } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 
 import { AlbumCard } from '../components/AlbumCard'
@@ -18,13 +18,17 @@ const SORTS = [
   { value: 'az', label: 'Title A to Z' },
   { value: 'artist', label: 'Artist A to Z' },
 ] as const
+const SORT_VALUES: readonly string[] = SORTS.map((s) => s.value)
+
+/** Keeps a URL parameter only when it names a real option. */
+const oneOf = (value: string | null, allowed: readonly string[], fallback = '') => (value && allowed.includes(value) ? value : fallback)
 
 function filterAlbums(albums: Album[], p: URLSearchParams) {
   const q = (p.get('q') ?? '').trim().toLowerCase()
   const genres = (p.get('genre') ?? '').split(',').filter(Boolean)
   const decade = p.get('decade')
   const artist = p.get('artist')
-  const sort = p.get('sort') ?? 'new'
+  const sort = oneOf(p.get('sort'), SORT_VALUES, 'new')
   const out = albums.filter(
     (a) =>
       (!q || [a.title, a.artist, a.label, ...a.genres].some((s) => s.toLowerCase().includes(q))) &&
@@ -43,7 +47,13 @@ export function Albums() {
   const view = params.get('view') === 'list' ? 'list' : 'grid'
   const genres = (params.get('genre') ?? '').split(',').filter(Boolean)
   // The search box keeps its own text so typing never waits on the URL.
-  const [q, setQ] = useState(params.get('q') ?? '')
+  const qParam = params.get('q') ?? ''
+  const [q, setQ] = useState(qParam)
+  // Keep the input in step when the URL changes from outside (back/forward, links).
+  useEffect(() => setQ(qParam), [qParam])
+  const decade = oneOf(params.get('decade'), DECADE_FILTERS)
+  const artist = oneOf(params.get('artist'), ARTISTS)
+  const sort = oneOf(params.get('sort'), SORT_VALUES, 'new')
   const albums = useMemo(() => filterAlbums(ALBUMS, params), [params])
   const filtered = ['q', 'genre', 'decade', 'artist'].some((k) => params.get(k))
 
@@ -99,7 +109,7 @@ export function Albums() {
             <div className="flex flex-wrap items-center gap-2">
               <label>
                 <span className="sr-only">Decade</span>
-                <select className={selectCls} value={params.get('decade') ?? ''} onChange={(e) => set('decade', e.target.value || null)}>
+                <select className={selectCls} value={decade} onChange={(e) => set('decade', e.target.value || null)}>
                   <option value="">Any decade</option>
                   {DECADE_FILTERS.map((d) => (
                     <option key={d} value={d}>
@@ -110,7 +120,7 @@ export function Albums() {
               </label>
               <label>
                 <span className="sr-only">Artist</span>
-                <select className={selectCls} value={params.get('artist') ?? ''} onChange={(e) => set('artist', e.target.value || null)}>
+                <select className={selectCls} value={artist} onChange={(e) => set('artist', e.target.value || null)}>
                   <option value="">Any artist</option>
                   {ARTISTS.map((a) => (
                     <option key={a} value={a}>
@@ -121,7 +131,7 @@ export function Albums() {
               </label>
               <label>
                 <span className="sr-only">Sort</span>
-                <select className={selectCls} value={params.get('sort') ?? 'new'} onChange={(e) => set('sort', e.target.value === 'new' ? null : e.target.value)}>
+                <select className={selectCls} value={sort} onChange={(e) => set('sort', e.target.value === 'new' ? null : e.target.value)}>
                   {SORTS.map((s) => (
                     <option key={s.value} value={s.value}>
                       {s.label}

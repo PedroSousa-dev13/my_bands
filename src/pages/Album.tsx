@@ -23,7 +23,13 @@ function AlbumDetail({ album }: { album: AlbumT }) {
   const listen = useListen()
   const clip = album.listen
   const mine = clip && listen.videoId === clip.videoId ? listen.state : 'idle'
-  const more = ALBUMS.filter((a) => a.slug !== album.slug && a.genres.some((g) => album.genres.includes(g))).slice(0, 4)
+  const related = ALBUMS.filter((a) => a.slug !== album.slug && a.genres.some((g) => album.genres.includes(g)))
+  const more = (
+    related.length > 0
+      ? related
+      : ALBUMS.filter((a) => a.slug !== album.slug).sort((a, b) => Math.abs(a.year - album.year) - Math.abs(b.year - album.year))
+  ).slice(0, 4)
+  const moreTitle = related.length > 0 ? 'More like this' : 'More from the wall'
 
   const rows = [
     { label: 'Artist', value: [album.artist] },
@@ -35,7 +41,7 @@ function AlbumDetail({ album }: { album: AlbumT }) {
 
   return (
     <article>
-      <div className="mx-auto grid max-w-[90rem] gap-10 px-4 pt-6 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-12 md:px-6 md:pt-8">
+      <div className="mx-auto grid max-w-[90rem] gap-10 px-4 pt-6 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-12 md:px-6 md:pt-8 lg:grid-cols-[minmax(0,31rem)_1fr]">
         <div>
           <Link to="/albums" className="inline-flex min-h-10 items-center gap-1.5 text-credit text-muted hover:text-ink">
             <ArrowLeft className="size-3.5" aria-hidden />
@@ -60,15 +66,15 @@ function AlbumDetail({ album }: { album: AlbumT }) {
                     else void play(clip.videoId)
                   }}
                 >
-                  {mine === 'playing' || mine === 'paused' ? 'Parar' : 'Ouvir'}
+                  {mine === 'playing' || mine === 'paused' ? 'Stop' : 'Listen'}
                 </Button>
                 <span className="text-[0.78rem] text-faint">{clip.label}</span>
               </div>
               {mine === 'failed' && (
                 <p className="mt-2 text-[0.8rem] text-muted">
-                  O player não carregou.{' '}
+                  The player could not load.{' '}
                   <a href={`https://www.youtube.com/watch?v=${clip.videoId}`} target="_blank" rel="noreferrer" className="link">
-                    Abrir no YouTube
+                    Open on YouTube
                   </a>
                 </p>
               )}
@@ -89,7 +95,7 @@ function AlbumDetail({ album }: { album: AlbumT }) {
         </figure>
       )}
 
-      <div className="mx-auto mt-14 grid max-w-[90rem] gap-12 px-4 md:grid-cols-[minmax(0,26rem)_1fr] md:px-6">
+      <div className="mx-auto mt-14 grid max-w-[90rem] gap-12 px-4 md:grid-cols-[minmax(0,26rem)_1fr] md:px-6 lg:grid-cols-[minmax(0,31rem)_1fr]">
         <div className="flex flex-col gap-4 text-[0.95rem] leading-relaxed text-ink-2">
           <h2 className="text-label text-muted">Why it is on the wall</h2>
           {album.story.map((p) => (
@@ -104,7 +110,7 @@ function AlbumDetail({ album }: { album: AlbumT }) {
       </div>
 
       {more.length > 0 && (
-        <Section title="More like this" link={{ label: 'All records', to: '/albums' }} className="mt-20">
+        <Section title={moreTitle} link={{ label: 'All records', to: '/albums' }} className="mt-20">
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
             {more.map((a) => (
               <AlbumCard key={a.slug} album={a} />

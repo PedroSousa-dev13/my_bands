@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 // One YouTube player for the whole site, created on the first gesture. Until
-// someone hovers a disc or presses "Ouvir", the page carries no player and no
+// someone spins the reel or presses "Listen", the page carries no player and no
 // third-party script. Audio is never autoplayed: every play is a gesture.
 //
 // Browsers only allow sound after a real user gesture (a click or a key). A
@@ -126,9 +126,10 @@ const ensurePlayer = () => {
     }
     document.addEventListener('pointerdown', onActivate)
     document.addEventListener('keydown', onActivate)
-    // A hidden tab keeps playing otherwise.
+    // A hidden tab keeps playing otherwise. Guard the call: before `onReady`
+    // the player object does not carry its methods yet.
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden' && player) player.pauseVideo()
+      if (document.visibilityState === 'hidden' && ready) player?.pauseVideo()
     })
     return player
   })()
@@ -158,18 +159,18 @@ export function play(videoId: string) {
 
 /** Resume the paused clip where it stopped (never restarts it). */
 export function resume() {
-  player?.playVideo()
+  if (ready) player?.playVideo()
 }
 
 export function pause() {
-  player?.pauseVideo()
+  if (ready) player?.pauseVideo()
   if (state.state === 'playing') set({ state: 'paused', videoId: state.videoId, time: state.time, duration: state.duration })
 }
 
 export function stop() {
   retry = null
   stopTicker()
-  player?.stopVideo()
+  if (ready) player?.stopVideo()
   set({ state: 'idle', videoId: null, time: 0, duration: 0 })
 }
 

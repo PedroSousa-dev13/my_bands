@@ -135,11 +135,11 @@ export function Header() {
           <Wordmark />
         </Link>
         {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} className={({ isActive }) => navItemClass(isActive || (home && n.to === '/albums'))}>
+          <NavLink key={n.to} to={n.to} end className={({ isActive }) => navItemClass(isActive)}>
             {({ isActive }) => (
               <>
                 {n.label}
-                {(isActive || (home && n.to === '/albums')) && <Dot />}
+                {isActive && <Dot />}
               </>
             )}
           </NavLink>

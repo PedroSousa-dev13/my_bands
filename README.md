@@ -6,7 +6,7 @@ A ideia começou com uma pergunta simples: se alguém entrasse na minha casa, qu
 
 ## A parede
 
-A home é um carrossel de discos que rodam devagar, com as capas reais — nada de desenhos por cima, a arte é a do disco. Ao lado, o nome do álbum que está na frente, o artista, o ano e a editora, como se fosse a ficha de arquivo de um museu. Podes avançar disco a disco com as setas, ou saltar para o fim da coleção.
+A home é um carrossel de discos que rodam devagar, com as capas reais — nada de desenhos por cima, a arte é a do disco. Ao lado, o nome do álbum que está na frente, o artista, o ano e a editora, como se fosse a ficha de arquivo de um museu. Podes avançar disco a disco com as setas do teclado, fazer swipe no telemóvel ou dar hold e puxar o carrossel.
 
 ![A parede de discos](docs/screenshots/home.png)
 
@@ -14,24 +14,37 @@ A home é um carrossel de discos que rodam devagar, com as capas reais — nada 
 
 Cada álbum tem a sua própria página: o disco em grande, os dados todos (artista, ano, editora, país, género) e, mais importante, o porquê de estar na parede. Umas linhas curtas sobre o que o disco significa e duas frases soltas que lhe ficaram coladas — a crítica que o definiu, a frase que volta sempre que o toco.
 
-Há também um botão para ouvir: cada disco tem um excerto oficial, para quem não o conhece poder julgar por si mesmo.
+Há também um botão para ouvir: cada disco tem um excerto oficial, para quem não o conhece poder julgar por si mesmo. Enquanto algo toca, aparece um mini player no canto inferior esquerdo com capa, progresso, pausa/retoma e parar.
 
 ![A página de um disco](docs/screenshots/album.png)
 
-## A linha do tempo
+## A parede por décadas
 
-No fundo da home, a coleção inteira por ordem cronológica — de 1984 a 2025, numa linha dividida por décadas. Os anos com dois discos mostram os dois; os anos sem nenhum mostram o silêncio, que também diz muito sobre estes quarenta e um anos de música. No telemóvel, a mesma linha transforma-se numa lista simples de ler.
+No fundo da home, a coleção arrumada por décadas — 1980s, 1990s, 2000s e 2020s — em prateleiras onde cada disco aparece maior, com o nome do álbum, o artista e o ano sempre à vista. As décadas com um só disco ficam com essa peça em destaque; no telemóvel, a mesma ordem transforma-se numa lista simples de ler.
 
-![A linha do tempo](docs/screenshots/timeline.png)
+![A parede por décadas](docs/screenshots/timeline.png)
 
-![A linha do tempo no telemóvel](docs/screenshots/phone.png)
+![A parede por décadas no telemóvel](docs/screenshots/phone.png)
 
 ## E os números
 
-Por baixo da linha do tempo, cinco números que resumem a parede sem eu ter de dizer nada: catorze discos, quarenta e um anos, cinco países, doze editoras, sete géneros. É o retrato estatístico de uma educação musical.
+Por baixo das prateleiras, cinco números que resumem a parede sem eu ter de dizer nada: catorze discos, quarenta e dois anos, cinco países, doze editoras, sete géneros. É o retrato estatístico de uma educação musical.
+
+## Correr localmente
+
+```bash
+bun install
+bun run dev        # http://localhost:5367/my_bands/
+bun run build      # dist/ + 404.html para deep links
+bun run typecheck
+bun run test
+```
 
 ## Ver ao vivo
 
-O site está publicado em: https://pedrosousa-dev13.gitlab.io/pessoal/my-bands/
+O site está publicado em:
+
+- GitHub Pages: https://pedrosousa-dev13.github.io/my_bands
+- GitLab Pages: https://pedrosousa-dev13.gitlab.io/pessoal/my-bands/
 
 O código fonte, incluindo as capas e as notas, está neste repositório. Se um dia os catorze discos deixarem de ser os certos, a parede muda — o site é só a moldura.

@@ -63,6 +63,7 @@ type Props = { albums: Album[]; active: number; onChange: (i: number) => void }
 export function DiscStage({ albums, active, onChange }: Props) {
   const narrow = useMedia('(max-width: 1023px)')
   const phone = useMedia('(max-width: 639px)')
+  const hasHover = useMedia('(hover: hover)')
   const slots = phone ? NARROW : narrow ? MID : WIDE
   const n = albums.length
   const album = albums[active]
@@ -82,6 +83,7 @@ export function DiscStage({ albums, active, onChange }: Props) {
   // itself never scrolls on arrows.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return
       const t = e.target as HTMLElement | null
       if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
       if (e.key === 'ArrowRight') {
@@ -146,11 +148,21 @@ export function DiscStage({ albums, active, onChange }: Props) {
       {/* The reel */}
       <div
         role="group"
-        aria-label="Record reel, use the arrow keys to spin"
+        aria-label="Record reel; swipe or use the arrow keys to spin"
         className="stage relative h-[118vw] touch-pan-y overflow-hidden select-none sm:h-[80vw] lg:absolute lg:inset-0 lg:h-auto"
-        onPointerDown={onDown}
+        onPointerDown={(e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return
+          onDown(e)
+        }}
         onPointerUp={onUp}
-        onPointerLeave={() => pause()}
+        onPointerCancel={() => {
+          drag.current = null
+        }}
+        onPointerLeave={(e) => {
+          // Touch pointers leave as soon as the finger lifts; pausing there
+          // would cut the clip the swipe just started.
+          if (e.pointerType !== 'touch') pause()
+        }}
       >
         {albums.map((a, k) => {
           const d = Math.max(-3, Math.min(3, offset(k, active, n)))
@@ -173,13 +185,19 @@ export function DiscStage({ albums, active, onChange }: Props) {
         })}
       </div>
 
-      {/* Counter and the keyboard hint: the only way to spin the reel. */}
+      {/* Counter and the spin hint: arrows on a keyboard, a swipe on touch. */}
       <div className="relative z-20 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 pt-4 pb-6 lg:absolute lg:right-3 lg:bottom-3 lg:p-0">
         <span className="min-w-12 text-center text-credit tabular-nums text-muted">
           {String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
         </span>
         <p className="text-credit text-faint">
-          <kbd className="font-sans">&#8592;</kbd> <kbd className="font-sans">&#8594;</kbd> spin the reel
+          {hasHover ? (
+            <>
+              <kbd className="font-sans">&#8592;</kbd> <kbd className="font-sans">&#8594;</kbd> spin the reel
+            </>
+          ) : (
+            'Swipe to spin the reel'
+          )}
         </p>
       </div>
     </section>

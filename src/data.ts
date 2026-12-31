@@ -62,7 +62,7 @@ export type Album = {
   fold?: ImageKey
   /** Optional dark veil over the artwork so the wordmark reads. */
   veil?: 'top' | 'bottom'
-  /** YouTube clip played on hover and by the "Ouvir" button. videoId a confirmar pelo dono. */
+  /** YouTube clip played by the carousel, the reel keys and the "Listen" button. */
   listen?: { videoId: string; label: string }
 }
 
@@ -71,11 +71,11 @@ export const ALBUMS: Album[] = [
     slug: 'symbolic',
     title: 'Symbolic',
     artist: 'Death',
-    year: 1993,
-    label: 'Relativity',
+    year: 1995,
+    label: 'Roadrunner',
     country: 'United States',
     genres: ['Progressive death metal'],
-    hook: 'The last Death album with the two-guitar line-up — and their most melodic.',
+    hook: 'Death at their most melodic — and the record that set the template for progressive death metal.',
     story: [
       'Recorded at Morrisound in Tampa with Jim Morris, Symbolic pushed the Schuldiner machine further into progressive territory without losing its teeth.',
       'The 2008 reissue brought it back into print, and it remains the record most listeners mean when they say Death.',
@@ -89,7 +89,7 @@ export const ALBUMS: Album[] = [
     slug: 'hatebreeder',
     title: 'Hatebreeder',
     artist: 'Children of Bodom',
-    year: 1997,
+    year: 1999,
     label: 'Spinefarm',
     country: 'Finland',
     genres: ['Melodic death metal'],
@@ -131,7 +131,7 @@ export const ALBUMS: Album[] = [
     hook: 'The Essen band\u2019s comeback: thrash rebuilt with modern production and the old fury intact.',
     story: [
       'After years away from the boom they helped start, Kreator returned with Violent Revolution — the same teutonic aggression, re-cut for a new century.',
-      'The title track runs past five minutes and earns every second of them.',
+      'The title track is the manifesto: fast, melodic and absolutely certain of itself.',
     ],
     takes: ['German thrash, second wind.', 'Proof thrash never left.'],
     cover: 'cover-violent-revolution',
@@ -166,7 +166,7 @@ export const ALBUMS: Album[] = [
     hook: 'The band at its most ambitious, closing with a thirteen-minute epic.',
     story: [
       'The fifth Maiden album is their imperial phase in one piece: twin guitars, Bruce Dickinson at full stretch, and Rime of the Ancient Mariner running over thirteen minutes to close it.',
-      'Out of the Silent Planet and Rime both come from this record.',
+      'Aces High and 2 Minutes to Midnight open it, and both are still live staples.',
     ],
     takes: ['The sound of the 1984 empire.', 'Thirteen minutes, no filler.'],
     cover: 'cover-powerslave',
@@ -223,7 +223,7 @@ export const ALBUMS: Album[] = [
     takes: ['The quiet-loud template.', 'Their most-played song, for a reason.'],
     cover: 'cover-fear-of-the-dark',
     veil: 'top',
-    listen: { videoId: 'L4EDWVbNKnM', label: 'Fear of the Dark, official video (re-upload — verify)' },
+    listen: { videoId: '_8dXw0Yyn6E', label: 'Fear of the Dark (official audio)' },
   },
   {
     slug: 'keeper-of-the-seven-keys-ii',
@@ -235,7 +235,7 @@ export const ALBUMS: Album[] = [
     genres: ['Power metal'],
     hook: 'The album power metal has been quoting ever since.',
     story: [
-      'If the first Keeper invented the sound, the second perfected it: Eagles Fly and I Want Out are power metal\u2019s template — melody over tempo, choirs over crunch.',
+      'If the first Keeper invented the sound, the second perfected it: Eagle Fly Free and I Want Out are power metal\u2019s template — melody over tempo, choirs over crunch.',
       'It was Kai Hansen\u2019s last Helloween record before he left to shape the genre from Gamma Ray.',
     ],
     takes: ['Power metal\u2019s rulebook.', 'Melody over everything.'],
@@ -264,8 +264,8 @@ export const ALBUMS: Album[] = [
     slug: 'krushers-of-the-world',
     title: 'Krushers of the World',
     artist: 'Kreator',
-    year: 2025,
-    label: 'Noise',
+    year: 2026,
+    label: 'Nuclear Blast',
     country: 'Germany',
     genres: ['Thrash metal'],
     hook: 'Forty years in, the Essen band still swings first.',
@@ -287,7 +287,7 @@ export const ALBUMS: Album[] = [
     genres: ['Progressive death metal'],
     hook: 'Death\u2019s last album — and their most complete statement.',
     story: [
-      'Recorded with a revolved line-up and the clearest production the band ever had, The Sound of Perseverance closes Death\u2019s run with Spirit Crusher and Voice of the Soul.',
+      'Recorded with a revamped line-up and the clearest production the band ever had, The Sound of Perseverance closes Death\u2019s run with Spirit Crusher and Voice of the Soul.',
       'It was the last thing Chuck Schuldiner released before his death in 2001.',
     ],
     takes: ['Death\u2019s closing statement.', 'The last album, and the most complete.'],
@@ -305,13 +305,13 @@ export const ALBUMS: Album[] = [
     genres: ['Rock'],
     hook: 'The Portuguese chapter of the wall: the record that made Xutos a national band.',
     story: [
-      '88 is the Xutos album that never left Portuguese radio — Contentores opens it, and the band\u2019s other playlist classic, O Homem do Leme, sits in the same run of records.',
+      '88 is the Xutos album that never left Portuguese radio — \u00c0 Minha Maneira, Para Ti Maria and A Minha Casinha all come from it.',
       'The only non-metal record here, and it keeps its place.',
     ],
     takes: ['The Portuguese chapter.', 'Two playlist classics, one wall.'],
     cover: 'cover-88-xutos',
     veil: 'bottom',
-    listen: { videoId: 'ImeAInvGrY4', label: 'Contentores (official audio)' },
+    listen: { videoId: '2s8_a7PGyI0', label: '\u00c0 Minha Maneira (official video)' },
   },
 ]
 
